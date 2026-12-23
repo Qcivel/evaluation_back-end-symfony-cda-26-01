@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+    <h1>Catégories</h1>
+
+    <p><a href="{{ path('app_category_new') }}">Nouvelle catégorie</a></p>
+
+    <ul>
+        {% for category in categories %}
+            <li>
+                <a href="{{ path('app_article_category', {category: category.name}) }}">{{ category.name }}</a>
+            </li>
+        {% else %}
+            <li>Aucune catégorie pour le moment.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{{ path('app_article') }}">Retour aux articles</a></p>
+{% endblock %}
