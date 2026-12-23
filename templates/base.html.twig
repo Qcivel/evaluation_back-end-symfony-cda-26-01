@@ -20,6 +20,7 @@
         {% endif %}
     </head>
     <body>
+        <twig:Navbar />
         <twig:Toast />
         {% if app.user %}
             <a href="{{ path('app_logout') }}">Se déconnecter</a>
