@@ -40,4 +40,15 @@ class ArticleRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+    public function findByCategory(string $category): array
+        {
+            return $this->createQueryBuilder('a')
+                ->innerJoin('a.categories', 'c')
+                ->where('c.name = :name')
+                ->setParameter('name', $category)
+                ->orderBy('a.createdAt' , 'DESC')
+                ->getQuery()
+                ->getResult();
+        }
 }
